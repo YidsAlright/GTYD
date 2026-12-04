@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTYD - Growtopia Private Server</title>
+<meta name="description" content="Growtopia private server untuk main bareng teman. Cara main di Android, Windows dan iOS.">
+<meta name="theme-color" id="themecolor" content="#0b0f0c">
+<link rel="icon" id="favicon" href="/favicon.ico">
+<style>
+  :root {
+    --bg: #0b0f0c; --bg2: #111812; --card: #151d17; --line: #223026;
+    --text: #e8f0ea; --muted: #93a598; --green: #4be36a; --green2: #2fb34c; --gold: #ffd25a;
+    --navbg: rgba(11,15,12,.88); --codebg: #0a0e0b; --codetext: #ffd25a; --badge: #1d3a24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color: var(--green); text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--navbg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: 1px; color: var(--green); }
+  .logo img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
+  #logo { color: var(--green); }
+  #logo span { color: var(--text); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav ul a { color: var(--muted); font-size: 15px; }
+  nav ul a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding: 80px 0 64px; text-align: center; background:
+      radial-gradient(600px 260px at 50% 0%, rgba(75,227,106,.16), transparent 70%); }
+  .hero h1 { font-size: clamp(56px, 12vw, 108px); line-height: 1; font-weight: 900; letter-spacing: 4px; color: var(--green);
+      text-shadow: 0 6px 0 #1b5f2a, 0 18px 40px rgba(75,227,106,.25); }
+  .hero h1 img { display: block; width: min(620px, 92%); height: auto; margin: 0 auto; mix-blend-mode: screen; }
+  .hero h1.has-img { text-shadow: none; }
+  [data-theme=light] .hero h1 img { mix-blend-mode: normal; }
+  .hero p.tag { margin: 22px auto 0; max-width: 560px; color: var(--muted); font-size: 18px; }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip { border: 1px solid var(--line); background: var(--bg2); color: var(--muted); padding: 4px 12px; border-radius: 99px; font-size: 13px; }
+  .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); color: var(--text); background: var(--card); cursor: pointer; font-size: 15px; }
+  .btn.main { background: var(--green); color: #06210d; border-color: var(--green); }
+  .btn.main:hover { background: #63ee7f; }
+  .btn:hover { border-color: var(--green2); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 28px; }
+
+  /* tabs */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab { padding: 9px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--muted); font-weight: 600; cursor: pointer; font-size: 15px; }
+  .tab.on { background: var(--green); border-color: var(--green); color: #06210d; }
+  .panel { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .panel.on { display: block; }
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 46px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--badge); color: var(--green); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+  ol.steps li b { color: var(--text); }
+  ol.steps li p { color: var(--muted); font-size: 15px; }
+  .copy { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .copy code { flex: 1; min-width: 220px; background: var(--codebg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: var(--codetext); font: 14px Consolas, monospace; overflow-x: auto; white-space: nowrap; }
+  .copy button { padding: 0 16px; border-radius: 8px; border: 1px solid var(--green2); background: transparent; color: var(--green); font-weight: 700; cursor: pointer; min-height: 38px; }
+  .note { margin-top: 6px; font-size: 14px; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 10px; }
+
+  .hostbox { margin-top: 26px; }
+  .hostbox h3 { font-size: 17px; margin-bottom: 8px; }
+  pre#hosts { background: var(--codebg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--codetext); font: 14px/1.7 Consolas, monospace; overflow-x: auto; min-height: 60px; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card .ic { font-size: 26px; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--badge); margin-bottom: 14px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card .c { color: var(--green); font-weight: 800; }
+
+  /* community */
+  .comm { display: flex; gap: 12px; flex-wrap: wrap; }
+  #comm-empty { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer b { color: var(--green); }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 14px; } nav ul li.hide-sm { display: none; }
+    .panel { padding: 20px 16px; } section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><img id="logo-img" alt="" hidden><span id="logo">GT<span>YD</span></span></a>
+    <ul>
+      <li class="hide-sm"><a href="#">Beranda</a></li>
+      <li><a href="#cara-main">Cara Main</a></li>
+      <li><a href="#fitur">Fitur</a></li>
+      <li><a href="#komunitas">Komunitas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 id="judul"><img id="judul-img" alt="" hidden><span class="sn" id="judul-txt">GTYD</span></h1>
+    <p class="tag">Growtopia private server buat main bareng teman. Gratis, ramai, dan penuh item custom.</p>
+    <div class="chips">
+      <span class="chip">Android</span><span class="chip">Windows</span><span class="chip">iOS</span>
+      <span class="chip">Client <b id="ver">5.61</b></span>
+    </div>
+    <div class="btns">
+      <a class="btn main" href="#cara-main">Cara Main</a>
+      <a class="btn" href="#komunitas">Gabung Komunitas</a>
+    </div>
+  </div>
+</header>
+
+<section id="cara-main">
+  <div class="wrap">
+    <h2>Cara Main</h2>
+    <p class="sub">Pilih perangkat kamu, lalu ikuti langkahnya.</p>
+
+    <div class="tabs">
+      <button class="tab on" data-tab="android">Android</button>
+      <button class="tab" data-tab="windows">Windows</button>
+      <button class="tab" data-tab="ios">iOS</button>
+    </div>
+
+    <div class="panel on" id="tab-android">
+      <ol class="steps">
+        <li><b>Pasang Growtopia</b><p>Gunakan Growtopia versi <span class="v">5.61</span>.</p></li>
+        <li><b>Pasang PowerTunnel</b>
+          <p>Unduh aplikasi PowerTunnel untuk Android dari halaman resminya.</p>
+          <div class="copy"><a class="btn" href="https://github.com/krlvm/PowerTunnel-Android/releases" target="_blank" rel="noopener">Unduh PowerTunnel</a></div>
+        </li>
+        <li><b>Masukkan host <span class="sn">GTYD</span></b>
+          <p>Buka PowerTunnel, aktifkan fitur Hosts, lalu isi alamat berikut:</p>
+          <div class="copy"><code class="hosturl">https://gtyd.my.id/android</code><button data-copy=".hosturl">Salin</button></div>
+        </li>
+        <li><b>Nyalakan lalu main</b><p>Tekan Start di PowerTunnel (izinkan VPN), lalu buka Growtopia dan login.</p></li>
+      </ol>
+      <p class="note">Mau kembali ke Growtopia asli? Matikan PowerTunnel.</p>
+    </div>
+
+    <div class="panel" id="tab-windows">
+      <ol class="steps">
+        <li><b>Unduh file host <span class="sn">GTYD</span></b>
+          <div class="copy"><a class="btn main" id="winbat" href="/download/GTYD-Windows.bat" download="GTYD-Windows.bat">Unduh <span class="sn">GTYD</span>-Windows.bat</a></div>
+        </li>
+        <li><b>Jalankan</b><p>Klik dua kali file tersebut, izinkan Administrator, lalu pilih <b>1</b> untuk memasang host <span class="sn">GTYD</span>.</p></li>
+        <li><b>Main</b><p>Buka Growtopia lalu login.</p></li>
+      </ol>
+      <p class="note">Kalau Windows memberi peringatan, pilih "More info" lalu "Run anyway". Untuk kembali ke Growtopia asli, jalankan file yang sama lalu pilih <b>2</b>.</p>
+    </div>
+
+    <div class="panel" id="tab-ios">
+      <ol class="steps">
+        <li><b>Pasang Growtopia</b><p>Gunakan Growtopia versi <span class="v">5.61</span>.</p></li>
+        <li><b>Pasang aplikasi hosts</b><p>Gunakan aplikasi iOS yang bisa memakai hosts kustom.</p></li>
+        <li><b>Masukkan host <span class="sn">GTYD</span></b><p>Isi dengan daftar host di bawah, atau pakai alamat:</p>
+          <div class="copy"><code class="hosturl">https://gtyd.my.id/android</code><button data-copy=".hosturl">Salin</button></div>
+        </li>
+        <li><b>Main</b><p>Aktifkan aplikasinya, lalu buka Growtopia.</p></li>
+      </ol>
+    </div>
+
+    <div class="hostbox">
+      <h3>Daftar host <span class="sn">GTYD</span></h3>
+      <pre id="hosts">Memuat...</pre>
+      <div class="copy"><button data-copy="#hosts">Salin daftar host</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="fitur">
+  <div class="wrap">
+    <h2>Fitur</h2>
+    <p class="sub">Yang bikin <span class="sn">GTYD</span> beda.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">&#x2728;</div><h3>Item Custom <span class="c">[C]</span></h3><p>Ratusan item tambahan yang tidak ada di Growtopia biasa.</p></div>
+      <div class="card"><div class="ic">&#x1F381;</div><h3>Daily Reward</h3><p>Login tiap hari, kumpulkan hadiah sampai hari ke-30.</p></div>
+      <div class="card"><div class="ic">&#x1F33E;</div><h3>NPC Farming</h3><p>NPC yang membantu farming di world kamu.</p></div>
+      <div class="card"><div class="ic">&#x1F48E;</div><h3>Event Gems &amp; XP</h3><p>Event berlipat gems, XP dan exchange secara berkala.</p></div>
+      <div class="card"><div class="ic">&#x1F3C6;</div><h3>Leaderboard</h3><p>Bersaing jadi pemain teratas di server.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="komunitas">
+  <div class="wrap">
+    <h2>Komunitas</h2>
+    <p class="sub">Info event, update dan tanya-tanya, semua di sini.</p>
+    <div class="comm" id="comm"></div>
+    <p id="comm-empty" hidden>Link komunitas segera hadir.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    &copy; <span id="yr">2026</span> <b class="sn">GTYD</b>. Server buatan penggemar, tidak berafiliasi dengan Ubisoft atau Growtopia.
+  </div>
+</footer>
+
+<script>
+  // ===== PENGATURAN MANUAL - ubah nilai di bawah ini, simpan, lalu upload ulang. =====
+  // Semua isian diatur manual di sini (tidak lagi mengambil /site.json atau /android dari server).
+  var SITE = {
+    name: "GTYD",                 // nama server yang tampil di seluruh website
+    ip: "192.168.1.12",           // IP server game; daftar host dibuat dari IP ini
+    hostUrl: "https://gtyd.my.id/android", // link host untuk PowerTunnel; kosongkan "" untuk menyembunyikan
+    domain: "gtyd.my.id",
+    clientVersion: "5.61",
+    bg: "#0b0f0c",   // warna latar website (hex); warna kartu, garis dan teks menyesuaikan otomatis
+    links: [
+      // key = nama isian di site.json; url boleh diisi manual di sini, kosong = tombol disembunyikan.
+      { key: "discord",  label: "Discord",          url: "" },
+      { key: "whatsapp", label: "Grup WhatsApp",    url: "" },
+      { key: "channel",  label: "Channel WhatsApp", url: "" },
+      { key: "tiktok",   label: "TikTok",           url: "" }
+    ]
+  };
+  // ============================================
+
+  function setText(sel, val) { document.querySelectorAll(sel).forEach(function (e) { e.textContent = val; }); }
+
+  function rgbOf(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, t) { return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")"; }
+  function theme(hex) {
+    if (!/^#?[0-9a-f]{6}$/i.test(hex || "")) return;
+    var b = rgbOf(hex), W = [255, 255, 255], K = [0, 0, 0], G = [75, 227, 106];
+    var dark = (0.2126 * b[0] + 0.7152 * b[1] + 0.0722 * b[2]) / 255 < 0.55;
+    var text = dark ? [232, 240, 234] : [20, 32, 24], st = document.documentElement.style;
+    var v = {
+      "--bg": "rgb(" + b + ")",
+      "--bg2": mix(b, dark ? W : K, dark ? 0.04 : 0.03),
+      "--card": dark ? mix(b, W, 0.07) : mix(b, W, 0.6),
+      "--line": mix(b, dark ? W : K, dark ? 0.13 : 0.12),
+      "--text": "rgb(" + text + ")",
+      "--muted": mix(text, b, 0.38),
+      "--navbg": "rgba(" + b + ",.88)",
+      "--codebg": mix(b, K, dark ? 0.3 : 0.05),
+      "--codetext": dark ? "#ffd25a" : "#7a4d00",
+      "--badge": mix(b, G, dark ? 0.15 : 0.2),
+      "--green": dark ? "#4be36a" : "#1f9e3a",
+      "--green2": dark ? "#2fb34c" : "#1f9e3a"
+    };
+    for (var k in v) st.setProperty(k, v[k]);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.getElementById("themecolor").content = "#" + hex.replace("#", "");
+  }
+
+  function apply() {
+    theme(SITE.bg);
+    var name = SITE.name || "GTYD";
+    document.title = name + " - Growtopia Private Server";
+    setText(".sn", name);
+    document.getElementById("judul-img").alt = name; document.getElementById("logo-img").alt = name;
+    var half = Math.ceil(name.length / 2), logo = document.getElementById("logo");
+    logo.textContent = name.slice(0, half);
+    var rest = document.createElement("span"); rest.textContent = name.slice(half); logo.appendChild(rest);
+    document.getElementById("winbat").setAttribute("download", name.replace(/[^A-Za-z0-9_-]/g, "") + "-Windows.bat");
+    setText("#yr", new Date().getFullYear());
+    setText("#ver", SITE.clientVersion); setText(".v", SITE.clientVersion);
+    setText(".hosturl", SITE.hostUrl || "");
+    document.querySelectorAll(".hosturl").forEach(function (e) { e.parentNode.style.display = SITE.hostUrl ? "" : "none"; });
+    document.getElementById("hosts").textContent = /^\d{1,3}(\.\d{1,3}){3}$/.test(SITE.ip || "")
+      ? ["growtopia1.com", "growtopia2.com", "www.growtopia1.com", "www.growtopia2.com"].map(function (h) { return SITE.ip + " " + h; }).join("\n")
+      : "IP server belum diisi.";
+
+    var comm = document.getElementById("comm"), shown = 0;
+    comm.innerHTML = "";
+    SITE.links.forEach(function (l) {
+      if (!/^https?:\/\//i.test(l.url || "")) return;
+      var a = document.createElement("a");
+      a.className = "btn" + (shown ? "" : " main"); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = l.label;
+      comm.appendChild(a); shown++;
+    });
+    document.getElementById("comm-empty").hidden = shown > 0;
+  }
+
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll(".panel").forEach(function (x) { x.classList.remove("on"); });
+      t.classList.add("on");
+      document.getElementById("tab-" + t.dataset.tab).classList.add("on");
+    });
+  });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) document.querySelector('[data-tab="ios"]').click();
+  else if (/windows/i.test(navigator.userAgent)) document.querySelector('[data-tab="windows"]').click();
+
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = document.querySelector(b.dataset.copy).textContent.trim(), old = b.textContent;
+      var done = function () { b.textContent = "Tersalin!"; setTimeout(function () { b.textContent = old; }, 1500); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
+      else { var a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();
+             try { document.execCommand("copy"); done(); } catch (e) {} a.remove(); }
+    });
+  });
+
+  // Gambar server: public/branding/logo.(png|jpg|webp) dan public/branding/judul.(png|jpg|webp).
+  // Ganti filenya untuk mengganti logo / tulisan nama server. Kalau tidak ada, dipakai teks nama server.
+  function loadImg(base, done) {
+    var exts = ["png", "jpg", "webp"], i = 0, im = new Image();
+    im.onload = function () { done(im.src); };
+    im.onerror = function () { if (++i < exts.length) im.src = base + "." + exts[i]; else done(null); };
+    im.src = base + "." + exts[0];
+  }
+  loadImg("/branding/logo", function (src) {
+    if (!src) return;
+    var img = document.getElementById("logo-img"); img.src = src; img.hidden = false;
+    document.getElementById("favicon").href = src;
+  });
+  loadImg("/branding/judul", function (src) {
+    if (!src) return;
+    var img = document.getElementById("judul-img"); img.src = src; img.hidden = false;
+    document.getElementById("judul-txt").hidden = true;
+    document.getElementById("judul").classList.add("has-img");
+  });
+
+  apply();
+</script>
+</body>
+</html>
